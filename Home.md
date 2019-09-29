@@ -11,10 +11,10 @@ It is recommended to watch the videos first, it gives you the basic information 
 
 * General use of the editor
     - [Introduction video](https://youtu.be/6bgv3bQbxgM) (27 minutes)
-        - [Options](options.md)
-        - [Default keys](defaultkeys.md)
+        - [Options](options)
+        - [Default keys](defaultkeys)
 * How to customize the editor
-    - [Colors](colors.md)
-    - [Syntax Highlight](syntax.md)
-    - [Translate](translate.md)
-* [Plugins](plugins.md)
+    - [Colors](colors)
+    - [Syntax Highlight](syntax)
+    - [Translate](translate)
+* [Plugins](plugins)
