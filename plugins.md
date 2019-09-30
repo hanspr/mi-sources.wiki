@@ -2,6 +2,8 @@
 
 Thank you for your interest in mi-ide plugins tutorial.
 
+**Please, if you find that I missed explaining a "key" information to to do something, share so I can update the instructions for others**
+
 There are 2 types of plugins:
 
 * Language Plugins
@@ -9,11 +11,74 @@ There are 2 types of plugins:
 
 It is important to read all the information for Language Plugins to know how to setup an Application Plugin.
 
-## Language Plugins
+## Plugin Ecosystem
+
+The LUA VM used in mi-ide https://github.com/yuin/gopher-lua it has no utf8 support, there is a shared library with some useful utf8 routines in : `configDir/libs/shared.lua`
+
+This library is loaded at startup and is shared among all plugins so all developer can use it. It currently holds this routines,
+
+    --utf8 implementations of : len, sub, replace
+    function utf8len (s)
+    function utf8sub (s, i, j)
+    function utf8replace (s, mapping)
+
+    -- Used to transform a string into a table
+    -- string must be: name=value\nname=value\n...
+    function GetLuaTable(s)
+    -- Split function to help GetLuaTable
+    function gsplit(s, delimiter)
+
+_Submit any Lua functions that you think it would be useful to have shared_
+
+**Recommended**
+
+Install the snippets plugin, there is a partial list of snippets to insert functions that interface with mi-ide.
+
+* To insert a snippet, type the snippet name and Alt-s
+* The snnippets have the following name convention:
+  - start with mi
+  - followed by : v (view methods), b (buffer methods), c (cursor methods), opt (option methods)
+* Example to insert a message: `mimsg[Alt-s]` will insert `messenger:Message("")`. With the cursor in the parenthesis section to type your message.
+
+```
+snippet mioptget
+    GetPluginOption("${1:plugin}","${2:option}")
+snippet mioptset
+    SetPluginOption("${1:plugin}","${2:option}")
+snippet mioptadd
+    AddPluginOption("${1:plugin}","${2:option}")
+snippet mioptwrite
+    WritePluginSettings("${1:plugin}")
+snippet mivcurr
+    CurView()
+snippet mivreopen
+    CurView():ReOpen()
+snippet mimsg
+    messenger:Message("${1:my message}")
+snippet milog
+    messenger:AddLog("${1:my message}")
+snippet micgoloc
+    view.Cursor:GotoLoc(${1:loc})
+snippet micgetloc
+    view.Cursor.Loc
+```
+
+### Debugin
+
+* Open a Log split window with : `[Ctrl-E]log[Enter]`
+* Add similar code to places in your code: `messenger:AddLog("value of i=",i)`
+* The messages will show up on the log split window
+* If you want to send a warning to your self or users:
+  - messenger:Message("my message")
+  - messenger:Success("my message")
+  - messenger:Error("my message")
+  - messenger:Information("my message")
+
+# Language Plugins
 
 They are called them language plugins, because they will interact with the buffer and the user.
 
-And the goal of language plugins should be to enhanced experience of coding a particular programming language. Try to give a particular intelligence to the editor so the programmer can increase his/her proficiency, work better, reduce keystrokes, reduce mistakes, etc.  
+And **the goal of language plugins should be to enhanced experience of coding a particular programming language**. Try to give a particular intelligence to the editor so the programmer can increase his/her proficiency, work better, reduce keystrokes, reduce mistakes, etc.  
 
 Some examples of functionalities that enhance a particular language (file type)
 

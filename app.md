@@ -37,10 +37,20 @@ You can download and install the test plugin from the Plugin manager
 
 ## test.lua
 
-This is the code and I will try to walk you through it
+This is the code and I will try to walk you through it.
+
+**What it does in general**
+
+* Sets up a key binding `Shift 12` to open a dialog
+* Adds an icon to the toolbar to access the same dialog
+* Adds elements to a Dialog, and waits until the user clicks the "Ok button"
+* On "Ok" button click.
+  - Gets the values selected by user in a dictionary table
+  - prints the values selected to the Log
+* To access the Loggin history type: `[Ctrl-E]log[Enter]`
+
 
 ```go
-
 VERSION="1.0.0"
 
 local myapp = nil
@@ -192,7 +202,7 @@ end
 * So is important to make sure your plugin does not enter into and infinite loop.
 * If at any moment you need the editor to update you must create the following call:
   - `ResetFrames()`
-  - THis call will repaint everything including the editor. I called to often in a cicle, the screen will flicker.
+  - This call will repaint everything including the editor. If called to often in a cicle, the screen will flicker.
 
 **Finish**
 
@@ -227,6 +237,8 @@ end
 
 ---
 
+# Reference to Objects and Functions
+
 ### MicroApp : myapp
 
 ```go
@@ -244,7 +256,7 @@ func (a *MicroApp) ResetFrames()
 func (a *MicroApp) Resize()
 ```
 
-### (1) Frames
+## Frames
 
 **AddFrame**
 
@@ -326,7 +338,7 @@ func (f *Frame) SetVisible(k string, v bool)
 func (f *Frame) Show(v bool)
 ```
 
-### (2) Elements
+## Elements
 
 Elements are created using the frame methods. If you have created web forms, the interface emulates the same concepts: name, values, checked, etc.
 
@@ -347,7 +359,7 @@ Values to pass:
     - select : placed on the left of the textbox
     - It can be omited, you may use the label element and checkox, radio, etc. to create a different layout
 
-### Callback
+## Callbacks
 
 ```go
 function MyFuncName(name, value, event, when, x, y) bool

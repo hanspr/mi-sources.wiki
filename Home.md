@@ -10,7 +10,7 @@ It is recommended to watch the videos first, it gives you the basic information 
 ## Table of contents
 
 * General use of the editor
-    - [Introduction video](https://youtu.be/6bgv3bQbxgM) (27 minutes)
+    - [Introduction video](https://youtu.be/grHzfIvC6_I) (22 minutes)
         - [Options](options)
         - [Default keys](defaultkeys)
 * How to customize the editor
