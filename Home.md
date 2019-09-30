@@ -2,19 +2,11 @@
 
 There are two sources of information in this Wiki to help you with mi-ide.
 
-* Links to videos with tutorials
-* Reference to more detailed and specific information.
-
-It is recommended to watch the videos first, it gives you the basic information that it is assumed to be known here.
-
 ## Table of contents
 
-* General use of the editor
-    - [Introduction video](https://youtu.be/grHzfIvC6_I) (22 minutes)
-        - [Options](options)
-        - [Default keys](defaultkeys)
 * How to customize the editor
     - [Colors](colors)
     - [Syntax Highlight](syntax)
     - [Translate](translate)
 * [Plugins](plugins)
+
