@@ -2,12 +2,12 @@
 
 Thank you for your interest in mi-ide plugins tutorial.
 
-**Please, if you find that I missed explaining a "key" information to to do something, share so I can update the instructions for others**
+**Please, if you find that I missed explaining a "key" concept to to something, share so I can update the instructions for others**
 
 There are 2 types of plugins:
 
 * Language Plugins
-* [Aplications Plugins](app.md)
+* [Aplications Plugins](app)
 
 It is important to read all the information for Language Plugins to know how to setup an Application Plugin.
 
