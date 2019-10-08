@@ -4,7 +4,7 @@ The main difference with the language plugins is that they do not interact with 
 
 ## settings.json
 
-**test** : This settings only declare a file type and version number. The file type must bee an empty string.
+This settings only declare a file type and version number. The file type must bee an empty string.
 
 ```json
 {
@@ -27,8 +27,8 @@ The applications plugins are more window, dialog driven and could implement usef
 
 * The framework is on its first stage, provides enough widgets to be functional.
 * Is flexible enough to allow layouts and show and hide elements.
-* Is not intended to create a full complex application or a video game, is basically an utility to allow the editor to have complementary programs that enhance the non editor area.
-* Some non existing widgets can be simulated with the use of the basic ones. To see examples of this look at the code of micromenu.go
+* Is not intended to create a full complex application or a video game, is basically an utility to allow the editor to have complementary programs that enhance the editor as a full application.
+* Some missing widgets can be simulated with the use of the basic ones. To see examples of this look at the code of micromenu.go
   - There are functions that use labels to simulate menus or the dirview uses the formated text of every option to draw a basic tree. With folders and document icons.
 
 You can download and install the test plugin from the Plugin manager
@@ -50,7 +50,7 @@ This is the code and I will try to walk you through it.
 * To access the Loggin history type: `[Ctrl-E]log[Enter]`
 
 
-```go
+```lua
 VERSION="1.0.0"
 
 local myapp = nil
