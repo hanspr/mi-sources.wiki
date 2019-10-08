@@ -170,7 +170,7 @@ Try to start with all the necessary values and setup correctly. Checking for :
 * Update applied
 * Create Keybindings and commands
 
-```go
+```lua
 
 VERSION = "1.0.0"
 
@@ -204,7 +204,7 @@ end
 
 * Here you create your internal Functions
 
-```go
+```lua
 
 function setbindings()
 	BindKey("F12", "perl.togglestrict")
@@ -230,7 +230,7 @@ end
 
 * The plugin will be called on any of the following events happen in the editor (this is a short list of the must important ones).
 
-```go
+```lua
 
 -- Called before exiting : return false to abort
 function preQuit(view)

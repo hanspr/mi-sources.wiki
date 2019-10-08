@@ -139,7 +139,7 @@ Load()
 * Binds the key Shift 12 the the function application
 * Then it inserts a new Icon on the toolbar, and it declares a callback to the same function application.
 
-```go
+```lua
 function Load()
 	BindKey("F24", "test.application")
 	PluginAddIcon("😀","test.application")
@@ -152,7 +152,7 @@ Load()
 
 * It creates a layout to display a form
 
-```go
+```lua
 
 function application()
 -- Create an app object to build hour form
@@ -217,7 +217,7 @@ So the solution above had to be implemented to receive the values as strings and
 
 When you are done: Run PluginStop, to return control to the editor and not freeze the user interface as if it hanged.
 
-```go
+```lua
 function ButtonFinish(name, value, event, when, x, y)
 	if event ~= "mouse-click1" then
 		return true
@@ -241,7 +241,7 @@ end
 
 ### MicroApp : myapp
 
-```go
+```lua
 func (a *MicroApp) AddFrame(name string, top, left, width, height int, position string) *Frame
 func (a *MicroApp) AddStyle(name, style string)
 func (a *MicroApp) ClearScreen()
@@ -281,7 +281,7 @@ func (a *MicroApp) Resize()
 
 In the test plugin we have this AddFrame instruction
 
-```go
+```lua
 f = myapp:AddFrame("f", -1, -1, width, height, "relative")
 f:AddWindowBox("test", "Test Plugin", 0, 0, width, height, true, ButtonFinish, "def","")
 ```
